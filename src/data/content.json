@@ -8,7 +8,16 @@
     "role": "VIDEO EDITOR & MOTION GRAPHICS",
     "cutout": "/hero-cutout.webp",
     "cutoutPlaceholder": true,
-    "hint": "SCROLL"
+    "hint": "SCROLL",
+    "video": {
+      "_note": "Placeholder render. Replace public/hero-wide.mp4, hero-tall.mp4 and hero-frame.webp with Tamara exports; nothing else changes.",
+      "ready": true,
+      "wide": "/hero-wide.mp4",
+      "tall": "/hero-tall.mp4",
+      "poster": "/hero-frame.webp",
+      "revealAt": 0.55,
+      "placeholder": true
+    }
   },
   "about": {
     "lead": "I cut video and build motion graphics.",

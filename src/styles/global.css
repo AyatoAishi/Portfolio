@@ -673,3 +673,38 @@ figcaption b.is-ph { color: var(--fg-faint); border-bottom: 1px dashed var(--fg-
 @media (prefers-reduced-motion: reduce) {
   .vrail-run { animation: none; }
 }
+
+/* ===================================================================
+   HERO, VIDEO MODE
+   Tamara renders the room herself; the page plays it and keeps the
+   cutout as its own layer so the parallax survives.
+   =================================================================== */
+.hero.is-video { height: 100vh; }
+.hero.is-video .hero-stick { height: 100vh; }
+
+.vstage { position: absolute; inset: 0; overflow: hidden; }
+.hero-vid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The 1.06 is the bleed the parallax travels into. Without it the
+     plate's own edge walks into frame at the extremes of the move. */
+  transform: scale(1.06) translate(var(--vx, 0px), var(--vy, 0px));
+  will-change: transform;
+  background: var(--paper);
+}
+
+/* The headline is baked into her render, so it still has to exist as
+   real text for screen readers and for search. */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

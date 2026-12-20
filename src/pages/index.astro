@@ -75,22 +75,44 @@ const railCells = (w: number) => {
        A box room is five planes, so Three.js would be ~150KB to draw
        what `transform: rotateY(90deg)` already draws for free.
        ============================================================ -->
-  <section class="hero" id="top">
+  <section class={`hero ${hero.video?.ready ? 'is-video' : 'is-css'}`} id="top">
     <div class="hero-stick">
-      <!-- One-point perspective, drawn as clip-path trapezoids rather than
-           five CSS 3D planes. preserve-3d sorts whole quads by centroid and
-           has no depth buffer, so five faces that share the room centre tie
-           and the ties resolve wrongly: the left wall paints over the back
-           wall and the right wall disappears. Every shape here is derived
-           from the back wall's four edges, so the room is correct by
-           construction and there is nothing to sort. -->
-      <div class="room">
-        <div class="r-face r-ceil"></div>
-        <div class="r-face r-floor"></div>
-        <div class="r-face r-left"></div>
-        <div class="r-face r-right"></div>
-        <div class="r-back"><span class="wall-word">{hero.word}</span></div>
-      </div>
+      {hero.video?.ready ? (
+        <!-- Tamara's own render of the room. A real camera move through a
+             real 3D scene is not something CSS can do: preserve-3d sorts
+             whole quads by centroid with no depth buffer. She has Fusion,
+             so the scene is hers and the page just plays it. The source is
+             picked in JS, not with <source media>, which browsers only
+             honour on first load and which fetches the wrong file. -->
+        <div class="vstage">
+          <video
+            class="hero-vid"
+            poster={hero.video.poster}
+            data-wide={hero.video.wide}
+            data-tall={hero.video.tall}
+            data-reveal={hero.video.revealAt}
+            muted
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+          ></video>
+        </div>
+      ) : (
+        <!-- One-point perspective, drawn as clip-path trapezoids rather than
+             five CSS 3D planes. preserve-3d sorts whole quads by centroid and
+             has no depth buffer, so five faces that share the room centre tie
+             and the ties resolve wrongly: the left wall paints over the back
+             wall and the right wall disappears. Every shape here is derived
+             from the back wall's four edges, so the room is correct by
+             construction and there is nothing to sort. -->
+        <div class="room">
+          <div class="r-face r-ceil"></div>
+          <div class="r-face r-floor"></div>
+          <div class="r-face r-left"></div>
+          <div class="r-face r-right"></div>
+          <div class="r-back"><span class="wall-word">{hero.word}</span></div>
+        </div>
+      )}
 
       <div class="cutout" data-ph={hero.cutoutPlaceholder ? '' : undefined}>
         <img class="cut-img" src={hero.cutout} alt="" width="900" height="1200" fetchpriority="high" />
@@ -100,6 +122,7 @@ const railCells = (w: number) => {
       </div>
 
       <div class="hero-ui">
+        <h1 class="sr-only">{hero.word}. {name}, {hero.role}.</h1>
         <div class="hero-id">
           <p class="hero-name">{hero.name}</p>
           <p class="hero-role">{hero.role}</p>
@@ -494,6 +517,65 @@ const railCells = (w: number) => {
 
   <script>
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------------- Hero: her own render + cutout parallax --------- */
+    (() => {
+      const vid = document.querySelector<HTMLVideoElement>('.hero-vid');
+      const cutout = document.querySelector<HTMLElement>('.cutout');
+      if (!vid || !cutout) return;
+
+      // Picked here rather than with <source media>, which several engines
+      // evaluate once and never revisit, and which can fetch both files.
+      const portrait = matchMedia('(max-aspect-ratio: 1/1)');
+      vid.src = (portrait.matches ? vid.dataset.tall : vid.dataset.wide) || '';
+
+      const revealAt = parseFloat(vid.dataset.reveal || '0.55');
+      let mx = 0, my = 0, cx = 0, cy = 0, a = 0, queued = false;
+
+      const draw = () => {
+        queued = false;
+        cx += (mx - cx) * 0.085;
+        cy += (my - cy) * 0.085;
+        // The two layers travel opposite ways. That difference is the
+        // whole parallax: one flat plate moving alone reads as a pan.
+        vid.style.setProperty('--vx', (cx * 26).toFixed(1) + 'px');
+        vid.style.setProperty('--vy', (cy * 16).toFixed(1) + 'px');
+        cutout.style.setProperty('--o', a.toFixed(3));
+        cutout.style.setProperty('--ty', (46 * (1 - a)).toFixed(1) + 'px');
+        cutout.style.setProperty('--cx', (cx * -54).toFixed(1) + 'px');
+        cutout.style.setProperty('--cy', (cy * -30).toFixed(1) + 'px');
+        if (Math.abs(mx - cx) > 0.0015 || Math.abs(my - cy) > 0.0015) schedule();
+      };
+      const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+
+      if (reduce) {
+        a = 1; draw();                    // poster frame, cutout already in
+        return;
+      }
+
+      vid.addEventListener('timeupdate', () => {
+        const d = vid.duration;
+        if (!d || !isFinite(d)) return;
+        a = Math.min(1, Math.max(0, (vid.currentTime / d - revealAt) / 0.18));
+        schedule();
+      });
+      vid.addEventListener('ended', () => { a = 1; schedule(); });
+
+      // If autoplay is refused we land on the poster with the cutout up,
+      // which is a finished-looking frame rather than a dead black box.
+      const go = () => { vid.play().catch(() => { a = 1; schedule(); }); };
+      if (vid.readyState >= 2) go();
+      else vid.addEventListener('loadeddata', go, { once: true });
+
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        addEventListener('pointermove', (e) => {
+          mx = e.clientX / innerWidth - 0.5;
+          my = e.clientY / innerHeight - 0.5;
+          schedule();
+        }, { passive: true });
+      }
+      draw();
+    })();
 
     /* ---------------- Side rails ----------------------------------- */
     (() => {
