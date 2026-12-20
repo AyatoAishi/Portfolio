@@ -14,6 +14,43 @@ const isPH = (v: unknown) => v === PH;
 // bundler deletes this branch outright and it cannot reach a client.
 const placeholderCount = JSON.stringify(content).split(PH).length - 1;
 const showAuthorNote = import.meta.env.DEV && placeholderCount > 0;
+
+/* ---------------------------------------------------------------
+   Side rails. Every cell is a real frame from her own work, pulled
+   from the same data as the grids below, so the rails get richer
+   each time a clip is added and there is nothing extra to maintain.
+   hqdefault, not maxres: these cells are under 100px wide.
+   --------------------------------------------------------------- */
+const yt = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const railFrames: string[] = [
+  ...clips.map((c: any) => c.poster || yt(c.youtubeId)),
+  ...timelines.map((t: any) => yt(t.youtubeId)),
+  ...motion.map((m: any) => yt(m.youtubeId)),
+];
+
+/* Distance is width AND speed AND opacity moving together. Change only
+   the size and it reads as "some are small", not "some are far away".
+   Neighbouring rails run opposite ways, because real parallax never
+   has everything travelling as one. */
+type Rail = { side: 'l' | 'r'; depth: string; w: number; off: number; dur: number; o: number; blur: number; dir: string };
+const rails: Rail[] = [
+  { side: 'l', depth: 'near', w: 88, off: 2,   dur: 34, o: 0.22, blur: 0,   dir: 'railDown' },
+  { side: 'l', depth: 'mid',  w: 52, off: 100, dur: 54, o: 0.15, blur: 0,   dir: 'railUp'   },
+  { side: 'l', depth: 'far',  w: 30, off: 166, dur: 85, o: 0.10, blur: 0.7, dir: 'railDown' },
+  { side: 'r', depth: 'near', w: 96, off: 2,   dur: 30, o: 0.22, blur: 0,   dir: 'railUp'   },
+  { side: 'r', depth: 'mid',  w: 58, off: 112, dur: 48, o: 0.16, blur: 0,   dir: 'railDown' },
+  { side: 'r', depth: 'far',  w: 34, off: 184, dur: 78, o: 0.10, blur: 0.7, dir: 'railUp'   },
+];
+
+// A rail loops by translating exactly half its run, so the run must hold
+// two identical passes AND one pass must be taller than any viewport,
+// or the column runs out and a gap scrolls through.
+const railCells = (w: number) => {
+  const cellH = (w * 16) / 9 + 5;
+  const need = Math.ceil(1400 / (railFrames.length * cellH));
+  const pass = Array.from({ length: Math.max(1, need) }, () => railFrames).flat();
+  return [...pass, ...pass];
+};
 ---
 
 <Base
@@ -72,6 +109,25 @@ const showAuthorNote = import.meta.env.DEV && placeholderCount > 0;
       </div>
     </div>
   </section>
+
+  <div class="below">
+    <!-- Sticky, so one 100vh layer serves the whole page instead of a
+         column thousands of pixels tall. The negative margin takes it
+         back out of flow so it adds no height. -->
+    <div class="vrails" aria-hidden="true">
+      {rails.map((r) => (
+        <div
+          class={`vrail vrail-${r.side} vrail-${r.depth}`}
+          style={`--w:${r.w}px;--off:${r.off}px;--dur:${r.dur}s;--o:${r.o};--blur:${r.blur}px;--anim:${r.dir}`}
+        >
+          <div class="vrail-run">
+            {railCells(r.w).map((src) => (
+              <img class="vrail-cell" data-src={src} alt="" decoding="async" fetchpriority="low" />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
 
   <!-- ============================================================
        01 ABOUT
@@ -388,6 +444,8 @@ const showAuthorNote = import.meta.env.DEV && placeholderCount > 0;
     </div>
   </section>
 
+  </div><!-- /.below -->
+
   <!-- ============================================================
        10 CONTACT
        ============================================================ -->
@@ -436,6 +494,25 @@ const showAuthorNote = import.meta.env.DEV && placeholderCount > 0;
 
   <script>
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------------- Side rails ----------------------------------- */
+    (() => {
+      // The rails are display:none under 820px, but a hidden <img src>
+      // still gets fetched: that was 14 extra thumbnail requests on a
+      // phone for something it never shows. Holding the URL in data-src
+      // and only promoting it above the breakpoint makes mobile free.
+      const mq = matchMedia('(min-width: 820px)');
+      const load = () => {
+        if (!mq.matches) return;
+        document.querySelectorAll<HTMLImageElement>('.vrail-cell[data-src]').forEach((img) => {
+          img.src = img.dataset.src!;
+          img.removeAttribute('data-src');
+        });
+        mq.removeEventListener('change', load);
+      };
+      load();
+      mq.addEventListener('change', load);
+    })();
 
     /* ---------------- Hero: scroll camera + pointer parallax ---------- */
     (() => {
