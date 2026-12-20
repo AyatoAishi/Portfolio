@@ -1,25 +1,86 @@
 {
   "name": "Tamara",
-  "role": "Podcast clips, cut for retention",
+  "role": "Video Editor",
+  "year": "2026",
   "hero": {
-    "kicker": "Video editor",
-    "name": "Tamara",
-    "lede": "I cut long podcast episodes into vertical clips built to hold attention past the three-second mark. Twenty seconds on why that might be worth your time. Sound optional.",
-    "cta": "See the work",
-    "ctaHref": "#clips",
-    "video": {
-      "desktop": "/hero-1080.mp4",
-      "mobile": "/hero-720.mp4",
-      "poster": "/hero-poster.webp"
+    "word": "PORTFOLIO",
+    "name": "TAMARA",
+    "role": "VIDEO EDITOR & MOTION GRAPHICS",
+    "cutout": "/hero-cutout.webp",
+    "cutoutPlaceholder": true,
+    "hint": "SCROLL"
+  },
+  "about": {
+    "lead": "I cut video and build motion graphics.",
+    "body": "Self-taught in DaVinci Resolve, now working with paying clients on short-form vertical, drone work, music videos and colour. My focus is storytelling: the cut has to hold attention from the first frame, and every effect has to be pointing at something.",
+    "_years_CONFIRM": "was \"a year and a half\" in Sept. Tell me the real figure and I will set it.",
+    "years": "PLACEHOLDER"
+  },
+  "education": [
+    {
+      "school": "PLACEHOLDER",
+      "course": "PLACEHOLDER",
+      "years": "PLACEHOLDER"
     }
+  ],
+  "experience": [
+    {
+      "client": "RAW Manila",
+      "role": "Rave event promo",
+      "years": "2026",
+      "kind": "client"
+    },
+    {
+      "client": "PLACEHOLDER",
+      "role": "Drone footage edit",
+      "years": "PLACEHOLDER",
+      "kind": "client"
+    },
+    {
+      "client": "PLACEHOLDER",
+      "role": "Music video",
+      "years": "PLACEHOLDER",
+      "kind": "client"
+    }
+  ],
+  "skills": {
+    "software": [
+      {
+        "name": "DaVinci Resolve",
+        "icon": "/resolve.webp",
+        "note": "Primary"
+      },
+      {
+        "name": "CapCut",
+        "icon": "",
+        "note": "Mobile / fast turnaround"
+      }
+    ],
+    "craft": [
+      "Short-form vertical",
+      "Colour grading",
+      "Motion graphics",
+      "Storytelling",
+      "Montage",
+      "Speed ramps",
+      "Drone footage",
+      "Music videos"
+    ]
   },
-  "offer": {
-    "headline": "I turn your episodes into clips that get watched.",
-    "sub": "Send me the raw episode. Get back vertical clips that hold attention past the three-second mark: hooked, captioned, and ready to post.",
-    "cta": "Contact me",
-    "ctaHref": "mailto:geibrielle.actub@gmail.com"
-  },
-  "_placeholderNote": "Clips are hosted on YouTube. The site stores no clip video. Fill youtubeId (the 11-char id from the watch/shorts URL) plus metric and retention from your analytics. A clip with an empty youtubeId renders a PLACEHOLDER tile. Never ship invented metrics.",
+  "services": [
+    {
+      "title": "Video editing",
+      "body": "Long episodes cut to vertical clips, drone and event footage, music videos, montages. Hooked, captioned, ready to post."
+    },
+    {
+      "title": "Motion graphics",
+      "body": "Titles, lower thirds, typography and callouts, built to sit on your footage rather than on top of it."
+    },
+    {
+      "title": "Colour grading",
+      "body": "Log footage brought to a finished look, matched across a whole cut so nothing jumps between shots."
+    }
+  ],
   "clips": [
     {
       "id": "c0",
@@ -195,6 +256,32 @@
       "hue": 250
     }
   ],
+  "grades": [
+    {
+      "id": "g1",
+      "title": "PLACEHOLDER",
+      "note": "Drag to compare",
+      "log": "/grade-1-log.webp",
+      "graded": "/grade-1-graded.webp",
+      "placeholder": true
+    },
+    {
+      "id": "g2",
+      "title": "PLACEHOLDER",
+      "note": "Drag to compare",
+      "log": "/grade-2-log.webp",
+      "graded": "/grade-2-graded.webp",
+      "placeholder": true
+    },
+    {
+      "id": "g3",
+      "title": "PLACEHOLDER",
+      "note": "Drag to compare",
+      "log": "/grade-3-log.webp",
+      "graded": "/grade-3-graded.webp",
+      "placeholder": true
+    }
+  ],
   "contact": {
     "email": "geibrielle.actub@gmail.com",
     "phone": "0992 658 0496",
@@ -212,45 +299,56 @@
       }
     ]
   },
-  "_unusedByPage": {
-    "note": "Not rendered. Kept as reusable copy for outreach emails.",
-    "intake": [
-      "Send the raw episode. Video or audio, any format.",
-      "Tell me the show, the audience, and where you post.",
-      "I pick the moments and send clips for review.",
-      "One round of changes included."
-    ]
-  },
-  "tool": {
-    "name": "DaVinci Resolve",
-    "icon": "/resolve.webp",
-    "note": "1.5 years"
-  },
-  "about": {
-    "eyebrow": "Who you are hiring",
-    "lead": "A year and a half in DaVinci Resolve, self-taught.",
-    "body": "My focus is short-form vertical storytelling, cuts built to hold attention from the first frame. I also build motion graphics for landscape, and cut montages and speed ramps when a piece calls for it.",
-    "skills": [
-      "Short-form vertical",
-      "Storytelling",
-      "Motion graphics",
-      "Montage",
-      "Speed ramps"
-    ]
-  },
-  "clipsSection": {
-    "eyebrow": "01 / Short-form vertical",
-    "heading": "The work",
-    "sub": "Talking-head and long-form content cut down to vertical. Every tile says what it is and what it did."
-  },
-  "timelineSection": {
-    "eyebrow": "02 / Process",
-    "heading": "Timeline",
-    "sub": "The Resolve project behind the cut, screen recorded. Anyone can post a finished clip they did not make. This is the part that cannot be borrowed."
-  },
-  "motionSection": {
-    "eyebrow": "03 / Also",
-    "heading": "Landscape work",
-    "sub": "Not the main offer. Motion graphics if your show needs titles, lower thirds or a sting, plus a longer narrative edit to show the storytelling side."
+  "sections": {
+    "about": {
+      "n": "01",
+      "label": "About me",
+      "sub": "Who you are hiring."
+    },
+    "education": {
+      "n": "02",
+      "label": "Education",
+      "sub": ""
+    },
+    "experience": {
+      "n": "03",
+      "label": "Work experience",
+      "sub": ""
+    },
+    "skills": {
+      "n": "04",
+      "label": "Skills",
+      "sub": "Two apps, used properly."
+    },
+    "services": {
+      "n": "05",
+      "label": "Services",
+      "sub": "What you can hire me for."
+    },
+    "clips": {
+      "n": "06",
+      "label": "Work samples",
+      "sub": "Short-form vertical. Every tile says what it is."
+    },
+    "grades": {
+      "n": "07",
+      "label": "Colour grading",
+      "sub": "Same frame. Drag the handle: left is the log file, right is my grade."
+    },
+    "timeline": {
+      "n": "08",
+      "label": "Timeline",
+      "sub": "The Resolve project behind the cut. The part that cannot be borrowed."
+    },
+    "motion": {
+      "n": "09",
+      "label": "Motion graphics",
+      "sub": "Landscape work and longer narrative edits."
+    },
+    "contact": {
+      "n": "10",
+      "label": "Contact",
+      "sub": ""
+    }
   }
 }
