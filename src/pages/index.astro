@@ -341,8 +341,8 @@ const railCells = (w: number) => {
         {grades.map((g) => (
           <figure class="cmp" style="--pos: 50">
             <div class="cmp-media">
-              <img class="cmp-log" src={g.log} alt="Ungraded log frame" loading="lazy" decoding="async" width="1600" height="900" />
-              <img class="cmp-grd" src={g.graded} alt="The same frame, graded" loading="lazy" decoding="async" width="1600" height="900" />
+              <img class="cmp-log" src={g.log} alt={`${g.title}, ungraded log`} loading="lazy" decoding="async" width="1600" height="900" />
+              <img class="cmp-grd" src={g.graded} alt={`${g.title}, graded`} loading="lazy" decoding="async" width="1600" height="900" />
               <span class="cmp-tag cmp-tag-l">LOG</span>
               <span class="cmp-tag cmp-tag-r">GRADED</span>
               <span class="cmp-line" aria-hidden="true"><i></i><span class="cmp-knob"></span></span>

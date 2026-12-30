@@ -268,27 +268,52 @@
   "grades": [
     {
       "id": "g1",
-      "title": "PLACEHOLDER",
-      "note": "Drag to compare",
-      "log": "/grade-1-log.webp",
-      "graded": "/grade-1-graded.webp",
-      "placeholder": true
+      "title": "Night market",
+      "note": "Warm practicals kept, shadows pushed cool",
+      "log": "/grade-market-log.webp",
+      "graded": "/grade-market-graded.webp"
     },
     {
       "id": "g2",
-      "title": "PLACEHOLDER",
-      "note": "Drag to compare",
-      "log": "/grade-2-log.webp",
-      "graded": "/grade-2-graded.webp",
-      "placeholder": true
+      "title": "Cafe exterior, night",
+      "note": "Sign left clean, everything around it to black",
+      "log": "/grade-cafe-log.webp",
+      "graded": "/grade-cafe-graded.webp"
     },
     {
       "id": "g3",
-      "title": "PLACEHOLDER",
-      "note": "Drag to compare",
-      "log": "/grade-3-log.webp",
-      "graded": "/grade-3-graded.webp",
-      "placeholder": true
+      "title": "Walkway, backlit",
+      "note": "Cool exterior against the warm interior",
+      "log": "/grade-mall-log.webp",
+      "graded": "/grade-mall-graded.webp"
+    },
+    {
+      "id": "g4",
+      "title": "Bike, morning",
+      "note": "Haze cleared, contrast rebuilt",
+      "log": "/grade-bike-log.webp",
+      "graded": "/grade-bike-graded.webp"
+    },
+    {
+      "id": "g5",
+      "title": "Shopfront, interior light",
+      "note": "Mixed sources balanced, signage legible",
+      "log": "/grade-coffee-log.webp",
+      "graded": "/grade-coffee-graded.webp"
+    },
+    {
+      "id": "g6",
+      "title": "Roadside, afternoon",
+      "note": "Flat log lifted back to daylight",
+      "log": "/grade-scenery-log.webp",
+      "graded": "/grade-scenery-graded.webp"
+    },
+    {
+      "id": "g7",
+      "title": "Nuvali, afternoon",
+      "note": "Greens separated from the skin tones",
+      "log": "/grade-nuvali-log.webp",
+      "graded": "/grade-nuvali-graded.webp"
     }
   ],
   "contact": {
