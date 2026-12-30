@@ -708,3 +708,19 @@ figcaption b.is-ph { color: var(--fg-faint); border-bottom: 1px dashed var(--fg-
   white-space: nowrap;
   border: 0;
 }
+
+/* Six nav items at the desktop size measure 427px, which hangs off both
+   edges of a 375px phone and clips Contact, the one item that is a call
+   to action. Tightening the type and padding keeps all six reachable
+   rather than hiding one, and at this size nobody reads the difference. */
+@media (max-width: 460px) {
+  .nav { gap: 1px; padding: 4px; }
+  .nav a { font-size: 9.5px; letter-spacing: 0.04em; padding: 7px 7px; }
+}
+@media (max-width: 360px) {
+  .nav a { font-size: 9px; letter-spacing: 0.02em; padding: 7px 5px; }
+}
+
+/* Five clips in a four-column grid strands the fifth on its own row and
+   the batch stops looking like a batch. One campaign, one row. */
+@media (min-width: 1020px) { .grid.is-row5 { grid-template-columns: repeat(5, 1fr); } }

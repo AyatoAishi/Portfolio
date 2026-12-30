@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import content from '../data/content.json';
+import ClipGrid from '../components/ClipGrid.astro';
 
 const {
   name, role, year, hero, about, education, experience, skills, services,
-  clips, timelines, motion, grades, contact, sections,
+  clips, clipping, personal, timelines, motion, grades, contact, sections,
 } = content;
 
 const PH = 'PLACEHOLDER';
@@ -63,6 +64,7 @@ const railCells = (w: number) => {
   <nav class="nav">
     <a href="#about">About</a>
     <a href="#work">Work</a>
+    <a href="#clipping">Clipping</a>
     <a href="#colour">Colour</a>
     <a href="#timeline">Timeline</a>
     <a class="is-cta" href="#contact">Contact</a>
@@ -267,61 +269,20 @@ const railCells = (w: number) => {
         <h2 class="big">{sections.clips.label}</h2>
       </header>
 
-      <div class="grid">
-        {clips.map((c) => (
-          <article
-            class="tile"
-            style={`--h: ${c.hue}`}
-            tabindex="0"
-            role={c.youtubeId || c.instagramId ? 'button' : undefined}
-            data-yt={c.youtubeId || undefined}
-            data-ig={c.instagramId || undefined}
-            data-title={c.title}
-            data-metric={c.metric}
-            data-metric-label={c.metricLabel}
-            data-retention={c.retention}
-          >
-            {/* YouTube: maxresdefault is 16:9 with the 9:16 frame pillarboxed
-                centre, and object-fit:cover crops to exactly that column.
-                Instagram CDN urls are signed and expire, so those posters are
-                downloaded and committed instead of hotlinked. */}
-            <img
-              class="tile-poster"
-              src={c.poster || `https://i.ytimg.com/vi/${c.youtubeId}/maxresdefault.jpg`}
-              alt={c.title}
-              loading="lazy"
-              decoding="async"
-              width="540"
-              height="960"
-              onerror={c.youtubeId
-                ? `this.onerror=null;this.src='https://i.ytimg.com/vi/${c.youtubeId}/hqdefault.jpg'`
-                : undefined}
-            />
-            <span class="tile-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-            </span>
-            {c.kind === 'client' && <span class="client-chip">CLIENT</span>}
-            {c.kind === 'spec' && <span class="spec-chip">SPEC</span>}
+      <ClipGrid items={clips} />
+    </div>
+  </section>
 
-            <span class="tile-plat">{c.platform}</span>
-            <div class="tile-scrim"></div>
-            <div class="tile-meta">
-              <p class="tile-title">{c.title}</p>
-              {c.kind === 'spec' && !c.metric ? (
-                <div class="tile-nums is-spec">
-                  <b>Spec cut</b><span>&middot;</span><span>{c.show}</span>
-                </div>
-              ) : (
-                <div class="tile-nums">
-                  <b>{c.metric || 'n/a'}</b><span>{c.metricLabel}</span>
-                  <span>&middot;</span>
-                  <span>{c.retention ? `${c.retention} held` : c.show}</span>
-                </div>
-              )}
-            </div>
-          </article>
-        ))}
-      </div>
+  <!-- ============================================================
+       07 CLIPPING
+       ============================================================ -->
+  <section class="sec" id="clipping">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><i>{sections.clipping.n}</i> {sections.clipping.sub}</p>
+        <h2 class="big">{sections.clipping.label}</h2>
+      </header>
+      <ClipGrid items={clipping} rowOfFive />
     </div>
   </section>
 
@@ -467,6 +428,19 @@ const railCells = (w: number) => {
     </div>
   </section>
 
+
+  <!-- ============================================================
+       11 PERSONAL WORK
+       ============================================================ -->
+  <section class="sec" id="personal">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><i>{sections.personal.n}</i> {sections.personal.sub}</p>
+        <h2 class="big">{sections.personal.label}</h2>
+      </header>
+      <ClipGrid items={personal} />
+    </div>
+  </section>
   </div><!-- /.below -->
 
   <!-- ============================================================

@@ -1,0 +1,82 @@
+---
+/* The vertical tile grid, shared by Work samples, Clipping and
+   Personal work. It was copied once; a third copy is how three grids
+   quietly drift apart, so it lives here instead. */
+interface Props {
+  items: any[];
+  rowOfFive?: boolean;
+}
+const { items, rowOfFive = false } = Astro.props;
+
+const CHIP: Record<string, string> = {
+  client: 'CLIENT',
+  campaign: 'CAMPAIGN',
+  spec: 'SPEC',
+  personal: 'PERSONAL',
+};
+/* "Spec cut" claims nobody paid. For the campaign that may be wrong and
+   it undersells, so the batch says what it is and claims nothing. */
+const LINE: Record<string, string> = {
+  campaign: 'Clipping campaign',
+  spec: 'Spec cut',
+  personal: 'Personal',
+};
+---
+
+<div class={`grid${rowOfFive ? ' is-row5' : ''}`}>
+  {items.map((c) => (
+    <article
+      class="tile"
+      style={`--h: ${c.hue}`}
+      tabindex="0"
+      role={c.youtubeId || c.instagramId ? 'button' : undefined}
+      data-yt={c.youtubeId || undefined}
+      data-ig={c.instagramId || undefined}
+      data-title={c.title}
+      data-metric={c.metric}
+      data-metric-label={c.metricLabel}
+      data-retention={c.retention}
+    >
+      {/* YouTube: maxresdefault is 16:9 with the 9:16 frame pillarboxed
+          centre, and object-fit:cover crops to exactly that column.
+          Instagram CDN urls are signed and expire, so those posters are
+          downloaded and committed instead of hotlinked. */}
+      <img
+        class="tile-poster"
+        src={c.poster || `https://i.ytimg.com/vi/${c.youtubeId}/maxresdefault.jpg`}
+        alt={c.title}
+        loading="lazy"
+        decoding="async"
+        width="540"
+        height="960"
+        onerror={c.youtubeId
+          ? `this.onerror=null;this.src='https://i.ytimg.com/vi/${c.youtubeId}/hqdefault.jpg'`
+          : undefined}
+      />
+      <span class="tile-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+      </span>
+      {CHIP[c.kind] && (
+        <span class={c.kind === 'client' ? 'client-chip' : 'spec-chip'}>{CHIP[c.kind]}</span>
+      )}
+
+      <span class="tile-plat">{c.platform}</span>
+      <div class="tile-scrim"></div>
+      <div class="tile-meta">
+        <p class="tile-title">{c.title}</p>
+        {c.metric ? (
+          <div class="tile-nums">
+            <b>{c.metric}</b><span>{c.metricLabel}</span>
+            <span>&middot;</span>
+            <span>{c.retention ? `${c.retention} held` : c.show}</span>
+          </div>
+        ) : (
+          <div class="tile-nums is-spec">
+            <b>{LINE[c.kind] || 'Edit'}</b>
+            {c.show && <><span>&middot;</span><span>{c.show}</span></>}
+          </div>
+        )}
+      </div>
+    </article>
+  ))}
+</div>

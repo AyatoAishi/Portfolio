@@ -105,32 +105,6 @@
       "hue": 300
     },
     {
-      "id": "c0b",
-      "title": "Someone who does not care",
-      "show": "Animation",
-      "instagramId": "DeqUMVKzEwg",
-      "poster": "/clip-anim.webp",
-      "hue": 330,
-      "platform": "Instagram",
-      "kind": "spec",
-      "metric": "",
-      "metricLabel": "likes",
-      "retention": ""
-    },
-    {
-      "id": "c0c",
-      "title": "Give AI a few years",
-      "show": "Typography",
-      "instagramId": "DeDNd7wz37b",
-      "poster": "/clip-ai.webp",
-      "hue": 190,
-      "platform": "Instagram",
-      "kind": "spec",
-      "metric": "",
-      "metricLabel": "likes",
-      "retention": ""
-    },
-    {
       "id": "c1",
       "title": "Vaping might be worse than smoking",
       "show": "Podcast",
@@ -172,18 +146,6 @@
       "show": "Podcast",
       "youtubeId": "nSnmLN7y-5k",
       "hue": 35,
-      "platform": "Shorts",
-      "kind": "spec",
-      "metric": "",
-      "metricLabel": "views",
-      "retention": ""
-    },
-    {
-      "id": "c8",
-      "title": "Card promo animation",
-      "show": "Brand",
-      "youtubeId": "A-neY1TdGkM",
-      "hue": 175,
       "platform": "Shorts",
       "kind": "spec",
       "metric": "",
@@ -263,6 +225,14 @@
       "note": "Landscape",
       "youtubeId": "6F6Lt_deqpg",
       "hue": 250
+    },
+    {
+      "id": "m7",
+      "title": "Card promo animation",
+      "note": "Vertical",
+      "youtubeId": "A-neY1TdGkM",
+      "vertical": true,
+      "hue": 175
     }
   ],
   "grades": [
@@ -364,25 +334,125 @@
       "label": "Work samples",
       "sub": "Short-form vertical. Every tile says what it is."
     },
-    "grades": {
+    "clipping": {
       "n": "07",
+      "label": "Clipping",
+      "sub": "One campaign, five cuts. Same voice across the batch."
+    },
+    "grades": {
+      "n": "08",
       "label": "Colour grading",
       "sub": "Same frame. Drag the handle: left is the log file, right is my grade."
     },
     "timeline": {
-      "n": "08",
+      "n": "09",
       "label": "Timeline",
       "sub": "The Resolve project behind the cut. The part that cannot be borrowed."
     },
     "motion": {
-      "n": "09",
+      "n": "10",
       "label": "Motion graphics",
       "sub": "Landscape work and longer narrative edits."
     },
+    "personal": {
+      "n": "11",
+      "label": "Personal work",
+      "sub": "Self-directed. Nobody asked for these."
+    },
     "contact": {
-      "n": "10",
+      "n": "12",
       "label": "Contact",
       "sub": ""
     }
-  }
+  },
+  "personal": [
+    {
+      "id": "p1",
+      "title": "Someone who does not care",
+      "show": "Animation",
+      "instagramId": "DeqUMVKzEwg",
+      "poster": "/clip-anim.webp",
+      "hue": 330,
+      "platform": "Instagram",
+      "kind": "personal",
+      "metric": "",
+      "metricLabel": "likes",
+      "retention": ""
+    },
+    {
+      "id": "p2",
+      "title": "Give AI a few years",
+      "show": "Typography",
+      "instagramId": "DeDNd7wz37b",
+      "poster": "/clip-ai.webp",
+      "hue": 190,
+      "platform": "Instagram",
+      "kind": "personal",
+      "metric": "",
+      "metricLabel": "likes",
+      "retention": ""
+    }
+  ],
+  "clipping": [
+    {
+      "id": "k1",
+      "title": "Crime has been stealing from you",
+      "platform": "Shorts",
+      "youtubeId": "TuZ_NyIKEZ8",
+      "poster": "",
+      "kind": "campaign",
+      "metric": "",
+      "metricLabel": "",
+      "retention": "",
+      "hue": 18
+    },
+    {
+      "id": "k2",
+      "title": "They don't want your money",
+      "platform": "Shorts",
+      "youtubeId": "XkCd5_zjKco",
+      "poster": "",
+      "kind": "campaign",
+      "metric": "",
+      "metricLabel": "",
+      "retention": "",
+      "hue": 24
+    },
+    {
+      "id": "k3",
+      "title": "It's your money, take it back",
+      "platform": "Shorts",
+      "youtubeId": "dPMF-6Z0tHw",
+      "poster": "",
+      "kind": "campaign",
+      "metric": "",
+      "metricLabel": "",
+      "retention": "",
+      "hue": 140
+    },
+    {
+      "id": "k4",
+      "title": "You're being fed gambling ads",
+      "platform": "Shorts",
+      "youtubeId": "_WnrC3dMnMQ",
+      "poster": "",
+      "kind": "campaign",
+      "metric": "",
+      "metricLabel": "",
+      "retention": "",
+      "hue": 10
+    },
+    {
+      "id": "k5",
+      "title": "Illegal gambling meets illegal streaming",
+      "platform": "Shorts",
+      "youtubeId": "0rUXNF9rfGA",
+      "poster": "",
+      "kind": "campaign",
+      "metric": "",
+      "metricLabel": "",
+      "retention": "",
+      "hue": 32
+    }
+  ]
 }
