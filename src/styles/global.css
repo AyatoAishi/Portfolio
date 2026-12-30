@@ -759,38 +759,19 @@ figcaption b.is-ph { color: var(--fg-faint); border-bottom: 1px dashed var(--fg-
 
 /* ===================================================================
    TESTIMONIALS
-   The screenshot is the point. A typed-out quote proves nothing,
-   because anyone can type one, and it reads as invented. Nothing is
-   redacted: no name, handle or avatar is in frame.
+   The screenshot alone. A typed quote proves nothing, because anyone
+   can type one, and a caption under real evidence only gives the eye
+   something to doubt. Nothing is redacted: no name, handle or avatar
+   is in frame.
    =================================================================== */
-.shot { margin: 0; display: grid; gap: 20px; align-items: start; }
-@media (min-width: 880px) {
-  .shot { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 40px; }
-}
-.shot + .shot { margin-top: clamp(34px, 5vw, 58px); }
-
-.shot-img {
+.shot {
+  margin: 0;
+  max-width: min(640px, 100%);
   border: 1px solid var(--line);
   border-radius: var(--r);
   overflow: hidden;
   background: var(--ink-2);
   line-height: 0;
 }
-.shot-img img { display: block; width: 100%; height: auto; }
-
-.shot-meta { display: grid; gap: 14px; align-content: start; }
-@media (min-width: 880px) { .shot-meta { padding-top: 6px; } }
-
-.shot-who { margin: 0; display: grid; gap: 5px; }
-.shot-who b { font-size: clamp(19px, 2.4vw, 25px); font-weight: 650; letter-spacing: -0.02em; }
-.shot-who span {
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--fg-faint);
-}
-.shot-note { margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-dim); max-width: 34ch; }
-.shot-on {
-  margin: 0; padding-top: 13px; border-top: 1px solid var(--line);
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--fg-faint);
-}
-.shot-on i { font-style: normal; color: var(--fg-dim); }
+.shot + .shot { margin-top: clamp(28px, 4vw, 44px); }
+.shot img { display: block; width: 100%; height: auto; }
