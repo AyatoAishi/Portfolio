@@ -337,7 +337,7 @@
     "clipping": {
       "n": "07",
       "label": "Clipping",
-      "sub": "One campaign, five cuts. Same voice across the batch."
+      "sub": "Two campaigns. One voice held across each batch."
     },
     "grades": {
       "n": "08",
@@ -395,64 +395,132 @@
   ],
   "clipping": [
     {
-      "id": "k1",
-      "title": "Crime has been stealing from you",
-      "platform": "Shorts",
-      "youtubeId": "TuZ_NyIKEZ8",
-      "poster": "",
-      "kind": "campaign",
-      "metric": "",
-      "metricLabel": "",
-      "retention": "",
-      "hue": 18
+      "id": "camp-gci",
+      "label": "Gaming compliance",
+      "note": "Talking head",
+      "cols": 5,
+      "items": [
+        {
+          "id": "k1",
+          "title": "Crime has been stealing from you",
+          "platform": "Shorts",
+          "youtubeId": "TuZ_NyIKEZ8",
+          "poster": "",
+          "kind": "campaign",
+          "metric": "",
+          "metricLabel": "",
+          "retention": "",
+          "hue": 18
+        },
+        {
+          "id": "k2",
+          "title": "They don't want your money",
+          "platform": "Shorts",
+          "youtubeId": "XkCd5_zjKco",
+          "poster": "",
+          "kind": "campaign",
+          "metric": "",
+          "metricLabel": "",
+          "retention": "",
+          "hue": 24
+        },
+        {
+          "id": "k3",
+          "title": "It's your money, take it back",
+          "platform": "Shorts",
+          "youtubeId": "dPMF-6Z0tHw",
+          "poster": "",
+          "kind": "campaign",
+          "metric": "",
+          "metricLabel": "",
+          "retention": "",
+          "hue": 140
+        },
+        {
+          "id": "k4",
+          "title": "You're being fed gambling ads",
+          "platform": "Shorts",
+          "youtubeId": "_WnrC3dMnMQ",
+          "poster": "",
+          "kind": "campaign",
+          "metric": "",
+          "metricLabel": "",
+          "retention": "",
+          "hue": 10
+        },
+        {
+          "id": "k5",
+          "title": "Illegal gambling meets illegal streaming",
+          "platform": "Shorts",
+          "youtubeId": "0rUXNF9rfGA",
+          "poster": "",
+          "kind": "campaign",
+          "metric": "",
+          "metricLabel": "",
+          "retention": "",
+          "hue": 32
+        }
+      ]
     },
     {
-      "id": "k2",
-      "title": "They don't want your money",
-      "platform": "Shorts",
-      "youtubeId": "XkCd5_zjKco",
-      "poster": "",
-      "kind": "campaign",
-      "metric": "",
-      "metricLabel": "",
-      "retention": "",
-      "hue": 24
-    },
-    {
-      "id": "k3",
-      "title": "It's your money, take it back",
-      "platform": "Shorts",
-      "youtubeId": "dPMF-6Z0tHw",
-      "poster": "",
-      "kind": "campaign",
-      "metric": "",
-      "metricLabel": "",
-      "retention": "",
-      "hue": 140
-    },
-    {
-      "id": "k4",
-      "title": "You're being fed gambling ads",
-      "platform": "Shorts",
-      "youtubeId": "_WnrC3dMnMQ",
-      "poster": "",
-      "kind": "campaign",
-      "metric": "",
-      "metricLabel": "",
-      "retention": "",
-      "hue": 10
-    },
-    {
-      "id": "k5",
-      "title": "Illegal gambling meets illegal streaming",
-      "platform": "Shorts",
-      "youtubeId": "0rUXNF9rfGA",
-      "poster": "",
-      "kind": "campaign",
-      "metric": "",
-      "metricLabel": "",
-      "retention": "",
-      "hue": 32
+      "id": "camp-speed",
+      "label": "IShowSpeed",
+      "note": "Creator campaign",
+      "cols": 4,
+      "items": [
+        {
+          "id": "s1",
+          "title": "Expedia made his trip possible",
+          "show": "",
+          "platform": "Shorts",
+          "youtubeId": "QBpoGc75rXM",
+          "poster": "",
+          "kind": "campaign",
+          "metric": "",
+          "metricLabel": "",
+          "retention": "",
+          "hue": 350
+        },
+        {
+          "id": "s2",
+          "title": "$10,000 to travel to Hong Kong",
+          "show": "",
+          "platform": "Shorts",
+          "youtubeId": "zXnoNKPrAZY",
+          "poster": "",
+          "kind": "campaign",
+          "metric": "",
+          "metricLabel": "",
+          "retention": "",
+          "hue": 48
+        },
+        {
+          "id": "s3",
+          "title": "His dream trip to Hong Kong",
+          "show": "",
+          "platform": "Shorts",
+          "youtubeId": "cUxxFCmQaxM",
+          "poster": "",
+          "kind": "campaign",
+          "metric": "",
+          "metricLabel": "",
+          "retention": "",
+          "hue": 200
+        },
+        {
+          "id": "s4",
+          "title": "He met Speed, then got sent to Japan",
+          "show": "",
+          "platform": "Shorts",
+          "youtubeId": "TcspkvdNngw",
+          "poster": "",
+          "kind": "campaign",
+          "metric": "",
+          "metricLabel": "",
+          "retention": "",
+          "hue": 12
+        }
+      ]
     }
   ]
 }

@@ -721,6 +721,22 @@ figcaption b.is-ph { color: var(--fg-faint); border-bottom: 1px dashed var(--fg-
   .nav a { font-size: 9px; letter-spacing: 0.02em; padding: 7px 5px; }
 }
 
-/* Five clips in a four-column grid strands the fifth on its own row and
-   the batch stops looking like a batch. One campaign, one row. */
-@media (min-width: 1020px) { .grid.is-row5 { grid-template-columns: repeat(5, 1fr); } }
+/* A campaign sets its own column count so the batch lands on one row.
+   Five clips in the default four-column grid strands the fifth, and a
+   batch that wraps stops reading as a batch. */
+@media (min-width: 1020px) { .grid.is-cols { grid-template-columns: repeat(var(--cols), 1fr); } }
+
+.camp { margin-top: 30px; }
+.camp:first-of-type { margin-top: 0; }
+.camp-head {
+  display: flex; align-items: baseline; gap: 10px;
+  padding-bottom: 9px; margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.camp-head b { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.camp-head span {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--fg-faint);
+}
+.camp-head em { margin-left: auto; font-style: normal; font-family: var(--mono);
+  font-size: 9.5px; letter-spacing: 0.1em; color: var(--fg-faint); }

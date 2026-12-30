@@ -4,26 +4,31 @@
    quietly drift apart, so it lives here instead. */
 interface Props {
   items: any[];
-  rowOfFive?: boolean;
+  /* Columns at desktop. A batch of five in the default four-column grid
+     strands its fifth and stops looking like a batch. */
+  cols?: number;
 }
-const { items, rowOfFive = false } = Astro.props;
+const { items, cols } = Astro.props;
 
+/* Campaign tiles carry neither a chip nor a meta line: the campaign
+   header directly above already names the batch, and a tile wearing a
+   CAMPAIGN chip, a platform pill, a title and "Clipping campaign" is
+   four labels fighting over one thumbnail. The hook is the content, so
+   the hook is the only text. */
 const CHIP: Record<string, string> = {
   client: 'CLIENT',
-  campaign: 'CAMPAIGN',
   spec: 'SPEC',
   personal: 'PERSONAL',
 };
-/* "Spec cut" claims nobody paid. For the campaign that may be wrong and
-   it undersells, so the batch says what it is and claims nothing. */
+/* "Spec cut" asserts nobody paid, which for a campaign may be false and
+   undersells it either way. */
 const LINE: Record<string, string> = {
-  campaign: 'Clipping campaign',
   spec: 'Spec cut',
   personal: 'Personal',
 };
 ---
 
-<div class={`grid${rowOfFive ? ' is-row5' : ''}`}>
+<div class={`grid${cols ? ' is-cols' : ''}`} style={cols ? `--cols: ${cols}` : undefined}>
   {items.map((c) => (
     <article
       class="tile"
@@ -70,12 +75,12 @@ const LINE: Record<string, string> = {
             <span>&middot;</span>
             <span>{c.retention ? `${c.retention} held` : c.show}</span>
           </div>
-        ) : (
+        ) : LINE[c.kind] ? (
           <div class="tile-nums is-spec">
-            <b>{LINE[c.kind] || 'Edit'}</b>
+            <b>{LINE[c.kind]}</b>
             {c.show && <><span>&middot;</span><span>{c.show}</span></>}
           </div>
-        )}
+        ) : null}
       </div>
     </article>
   ))}

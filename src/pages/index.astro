@@ -282,7 +282,16 @@ const railCells = (w: number) => {
         <p class="eyebrow"><i>{sections.clipping.n}</i> {sections.clipping.sub}</p>
         <h2 class="big">{sections.clipping.label}</h2>
       </header>
-      <ClipGrid items={clipping} rowOfFive />
+      {clipping.map((camp) => (
+        <div class="camp">
+          <div class="camp-head">
+            <b>{camp.label}</b>
+            <span>{camp.note}</span>
+            <em>{camp.items.length} cuts</em>
+          </div>
+          <ClipGrid items={camp.items} cols={camp.cols} />
+        </div>
+      ))}
     </div>
   </section>
 
