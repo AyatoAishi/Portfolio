@@ -89,10 +89,12 @@ const railCells = (w: number) => {
         <div class="vstage">
           <video
             class="hero-vid"
-            poster={hero.video.poster}
+            data-poster={hero.video.poster}
+            data-poster-tall={hero.video.posterTall}
             data-wide={hero.video.wide}
             data-tall={hero.video.tall}
             data-reveal={hero.video.revealAt}
+            data-cut={hero.video.cutAt}
             muted
             playsinline
             preload="auto"
@@ -116,7 +118,11 @@ const railCells = (w: number) => {
         </div>
       )}
 
-      <div class="cutout" data-ph={hero.cutoutPlaceholder ? '' : undefined}>
+      <div
+        class="cutout"
+        data-ph={hero.cutoutPlaceholder ? '' : undefined}
+        style={`--x: ${hero.cutoutX}%; --w: ${hero.cutoutW}`}
+      >
         <img class="cut-img" src={hero.cutout} alt="" width="900" height="1200" fetchpriority="high" />
         <span class="cut-g cut-r" style={`--src: url(${hero.cutout})`} aria-hidden="true"></span>
         <span class="cut-g cut-c" style={`--src: url(${hero.cutout})`} aria-hidden="true"></span>
@@ -509,10 +515,22 @@ const railCells = (w: number) => {
 
       // Picked here rather than with <source media>, which several engines
       // evaluate once and never revisit, and which can fetch both files.
+      /* The poster is picked here too, not in the attribute: a 16:9 still
+         under the portrait cut would letterbox for the one frame before the
+         video decodes, which is the first thing anyone sees. */
       const portrait = matchMedia('(max-aspect-ratio: 1/1)');
+      vid.poster = (portrait.matches ? vid.dataset.posterTall : vid.dataset.poster) || '';
       vid.src = (portrait.matches ? vid.dataset.tall : vid.dataset.wide) || '';
 
-      const revealAt = parseFloat(vid.dataset.reveal || '0.55');
+      const revealAt = parseFloat(vid.dataset.reveal || '0.76');
+      /* Her plate opens white and cuts to near-black at 1.708s. The caption
+         is one colour, so it cannot be legible on both: it rides the cut.
+         Light is the default because the poster, the reduced-motion frame
+         and the resting state are all the dark end. */
+      const cutAt = parseFloat(vid.dataset.cut || '0.577');
+      const ui = document.querySelector<HTMLElement>('.hero-ui');
+      const plate = (t: number, d: number) =>
+        ui?.classList.toggle('on-paper', d > 0 && t / d < cutAt);
       let mx = 0, my = 0, cx = 0, cy = 0, a = 0, queued = false;
 
       const draw = () => {
@@ -540,9 +558,10 @@ const railCells = (w: number) => {
         const d = vid.duration;
         if (!d || !isFinite(d)) return;
         a = Math.min(1, Math.max(0, (vid.currentTime / d - revealAt) / 0.18));
+        plate(vid.currentTime, d);
         schedule();
       });
-      vid.addEventListener('ended', () => { a = 1; schedule(); });
+      vid.addEventListener('ended', () => { a = 1; ui?.classList.remove('on-paper'); schedule(); });
 
       // If autoplay is refused we land on the poster with the cutout up,
       // which is a finished-looking frame rather than a dead black box.

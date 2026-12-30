@@ -83,8 +83,11 @@ a { color: inherit; }
 .hero {
   position: relative;
   height: 280vh;
-  background: var(--paper);
+  /* The CSS room resolved white; Tamara's render resolves near-black. A
+     paper surround would read as a letterbox around her last frame. */
+  background: var(--ink);
 }
+.hero.is-css { background: var(--paper); }
 .hero-stick {
   position: sticky;
   top: 0;
@@ -144,11 +147,15 @@ a { color: inherit; }
 
 /* The cutout is a separate layer with its own, opposite shift. That
    difference in travel is what reads as depth. */
+/* PORTFOLIO fills Tamara's last frame almost edge to edge, so there is
+   no clear space to stand her in. Dead centre puts her head in the middle
+   of the word, which reads as a mistake; off to one side she breaks it
+   asymmetrically, which reads as a choice. Same move as the reference. */
 .cutout {
   position: absolute;
-  left: 50%;
+  left: var(--x, 50%);
   bottom: 0;
-  width: clamp(190px, 30vw, 430px);
+  width: var(--w, clamp(190px, 30vw, 430px));
   opacity: var(--o, 0);
   transform:
     translateX(-50%)
@@ -218,8 +225,12 @@ a { color: inherit; }
   display: grid;
   grid-template-columns: 1fr auto;
   align-content: start;
-  color: var(--ink);
+  color: var(--ui, var(--ink));
 }
+/* Every caption inherits one driving colour rather than hardcoding near
+   black, which was correct only for the white CSS room and left the whole
+   caption invisible on Tamara's dark final frame. */
+.hero-ui, .hero-ui p { transition: color .35s ease; }
 .hero-name {
   margin: 0;
   font-weight: 700;
@@ -233,7 +244,8 @@ a { color: inherit; }
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(10, 10, 11, 0.56);
+  color: inherit;
+  opacity: 0.56;
 }
 .hero-year { justify-self: end; }
 .hero-hint {
@@ -245,7 +257,8 @@ a { color: inherit; }
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.22em;
-  color: rgba(10, 10, 11, 0.5);
+  color: inherit;
+  opacity: 0.5;
 }
 .hero-hint span { animation: hint 2.4s ease-in-out infinite; display: inline-block; }
 @keyframes hint { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(5px); opacity: 1; } }
@@ -680,6 +693,8 @@ figcaption b.is-ph { color: var(--fg-faint); border-bottom: 1px dashed var(--fg-
    cutout as its own layer so the parallax survives.
    =================================================================== */
 .hero.is-video { height: 100vh; }
+.hero.is-video .hero-ui { --ui: var(--fg); }
+.hero.is-video .hero-ui.on-paper { --ui: var(--ink); }
 .hero.is-video .hero-stick { height: 100vh; }
 
 .vstage { position: absolute; inset: 0; overflow: hidden; }
@@ -693,7 +708,7 @@ figcaption b.is-ph { color: var(--fg-faint); border-bottom: 1px dashed var(--fg-
      plate's own edge walks into frame at the extremes of the move. */
   transform: scale(1.06) translate(var(--vx, 0px), var(--vy, 0px));
   will-change: transform;
-  background: var(--paper);
+  background: var(--ink);
 }
 
 /* The headline is baked into her render, so it still has to exist as
