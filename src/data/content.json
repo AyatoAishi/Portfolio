@@ -109,6 +109,19 @@
       "hue": 300
     },
     {
+      "id": "c7",
+      "title": "Studio music video",
+      "show": "Lyric captions",
+      "platform": "Shorts",
+      "youtubeId": "28sgTjeKAXA",
+      "poster": "",
+      "kind": "client",
+      "metric": "",
+      "metricLabel": "",
+      "retention": "",
+      "hue": 322
+    },
+    {
       "id": "c1",
       "title": "Vaping might be worse than smoking",
       "show": "Podcast",
@@ -363,8 +376,13 @@
       "label": "Personal work",
       "sub": "Self-directed. Nobody asked for these."
     },
-    "contact": {
+    "testimonials": {
       "n": "12",
+      "label": "Testimonials",
+      "sub": "What clients say once the cut lands."
+    },
+    "contact": {
+      "n": "13",
       "label": "Contact",
       "sub": ""
     }
@@ -525,6 +543,20 @@
           "hue": 12
         }
       ]
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "q1",
+      "lines": [
+        "I love I love I love itttt!!!",
+        "You did so so so greatttt omgggg"
+      ],
+      "author": "PLACEHOLDER",
+      "authorPlaceholder": true,
+      "role": "Music video client",
+      "about": "Studio music video",
+      "aboutId": "28sgTjeKAXA"
     }
   ]
 }

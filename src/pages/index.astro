@@ -5,7 +5,7 @@ import ClipGrid from '../components/ClipGrid.astro';
 
 const {
   name, role, year, hero, about, education, experience, skills, services,
-  clips, clipping, personal, timelines, motion, grades, contact, sections,
+  clips, clipping, personal, testimonials, timelines, motion, grades, contact, sections,
 } = content;
 
 const PH = 'PLACEHOLDER';
@@ -275,7 +275,7 @@ const railCells = (w: number) => {
         <h2 class="big">{sections.clips.label}</h2>
       </header>
 
-      <ClipGrid items={clips} />
+      <ClipGrid items={clips} cols={3} />
     </div>
   </section>
 
@@ -454,6 +454,31 @@ const railCells = (w: number) => {
         <h2 class="big">{sections.personal.label}</h2>
       </header>
       <ClipGrid items={personal} />
+    </div>
+  </section>
+
+  <!-- ============================================================
+       12 TESTIMONIALS
+       ============================================================ -->
+  <section class="sec" id="words">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><i>{sections.testimonials.n}</i> {sections.testimonials.sub}</p>
+        <h2 class="big">{sections.testimonials.label}</h2>
+      </header>
+
+      {testimonials.map((t) => (
+        <figure class="quote">
+          <blockquote>
+            {t.lines.map((l: string) => <p>{l}</p>)}
+          </blockquote>
+          <figcaption>
+            <b class={t.authorPlaceholder ? 'is-ph' : undefined}>{t.author}</b>
+            <span>{t.role}</span>
+            {t.about && <em>on {t.about}</em>}
+          </figcaption>
+        </figure>
+      ))}
     </div>
   </section>
   </div><!-- /.below -->
