@@ -379,7 +379,7 @@
     "testimonials": {
       "n": "12",
       "label": "Testimonials",
-      "sub": "What clients say once the cut lands."
+      "sub": "Unedited. Straight from the thread."
     },
     "contact": {
       "n": "13",
@@ -548,15 +548,16 @@
   "testimonials": [
     {
       "id": "q1",
-      "lines": [
-        "I love I love I love itttt!!!",
-        "You did so so so greatttt omgggg"
-      ],
+      "shot": "/testimonial-1.webp",
+      "shotW": 1179,
+      "shotH": 1079,
+      "alt": "Client messages reading: I love I love I love itttt!!! and You did so so so greatttt omgggg",
       "author": "PLACEHOLDER",
       "authorPlaceholder": true,
       "role": "Music video client",
       "about": "Studio music video",
-      "aboutId": "28sgTjeKAXA"
+      "aboutId": "28sgTjeKAXA",
+      "note": "Sent after the first preview, before the clean 4K delivery."
     }
   ]
 }

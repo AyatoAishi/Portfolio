@@ -468,14 +468,28 @@ const railCells = (w: number) => {
       </header>
 
       {testimonials.map((t) => (
-        <figure class="quote">
-          <blockquote>
-            {t.lines.map((l: string) => <p>{l}</p>)}
-          </blockquote>
-          <figcaption>
-            <b class={t.authorPlaceholder ? 'is-ph' : undefined}>{t.author}</b>
-            <span>{t.role}</span>
-            {t.about && <em>on {t.about}</em>}
+        <figure class="shot">
+          {/* A typed-out quote is unfalsifiable-looking: anyone can write
+              one, so it proves nothing and reads as invented. The screenshot
+              is the evidence, which is the whole reason this section exists.
+              No name, handle or avatar is in frame, so nothing is redacted. */}
+          <div class="shot-img">
+            <img
+              src={t.shot}
+              alt={t.alt}
+              width={t.shotW}
+              height={t.shotH}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="shot-meta">
+            <p class="shot-who">
+              <b class={t.authorPlaceholder ? 'is-ph' : undefined}>{t.author}</b>
+              <span>{t.role}</span>
+            </p>
+            {t.note && <p class="shot-note">{t.note}</p>}
+            {t.about && <p class="shot-on">on <i>{t.about}</i></p>}
           </figcaption>
         </figure>
       ))}
