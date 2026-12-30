@@ -6,8 +6,6 @@
     "word": "PORTFOLIO",
     "name": "TAMARA",
     "role": "VIDEO EDITOR & MOTION GRAPHICS",
-    "cutout": "/hero-cutout.webp",
-    "cutoutPlaceholder": true,
     "hint": "SCROLL",
     "video": {
       "_note": "Tamara's own render (portfolio_banner.mp4), re-encoded for web: audio stripped, grain added so the red-on-black falloff cannot band. The tall cut is fit to width over a blurred copy of itself, because a 9:16 crop would leave PORTFOLIO reading RTFOLI.",
@@ -15,13 +13,10 @@
       "wide": "/hero-wide.mp4",
       "tall": "/hero-tall.mp4",
       "poster": "/hero-frame.webp",
-      "revealAt": 0.76,
       "placeholder": false,
       "posterTall": "/hero-frame-tall.webp",
       "cutAt": 0.577
-    },
-    "cutoutX": 72,
-    "cutoutW": "clamp(230px, 34vw, 500px)"
+    }
   },
   "about": {
     "lead": "I cut video and build motion graphics.",

@@ -93,7 +93,6 @@ const railCells = (w: number) => {
             data-poster-tall={hero.video.posterTall}
             data-wide={hero.video.wide}
             data-tall={hero.video.tall}
-            data-reveal={hero.video.revealAt}
             data-cut={hero.video.cutAt}
             muted
             playsinline
@@ -118,16 +117,6 @@ const railCells = (w: number) => {
         </div>
       )}
 
-      <div
-        class="cutout"
-        data-ph={hero.cutoutPlaceholder ? '' : undefined}
-        style={`--x: ${hero.cutoutX}%; --w: ${hero.cutoutW}`}
-      >
-        <img class="cut-img" src={hero.cutout} alt="" width="900" height="1200" fetchpriority="high" />
-        <span class="cut-g cut-r" style={`--src: url(${hero.cutout})`} aria-hidden="true"></span>
-        <span class="cut-g cut-c" style={`--src: url(${hero.cutout})`} aria-hidden="true"></span>
-        {hero.cutoutPlaceholder && <span class="cut-note">placeholder</span>}
-      </div>
 
       <div class="hero-ui">
         <h1 class="sr-only">{hero.word}. {name}, {hero.role}.</h1>
@@ -536,11 +525,10 @@ const railCells = (w: number) => {
   <script>
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ---------------- Hero: her own render + cutout parallax --------- */
+    /* ---------------- Hero: her own render + pointer drift ----------- */
     (() => {
       const vid = document.querySelector<HTMLVideoElement>('.hero-vid');
-      const cutout = document.querySelector<HTMLElement>('.cutout');
-      if (!vid || !cutout) return;
+      if (!vid) return;
 
       // Picked here rather than with <source media>, which several engines
       // evaluate once and never revisit, and which can fetch both files.
@@ -551,7 +539,6 @@ const railCells = (w: number) => {
       vid.poster = (portrait.matches ? vid.dataset.posterTall : vid.dataset.poster) || '';
       vid.src = (portrait.matches ? vid.dataset.tall : vid.dataset.wide) || '';
 
-      const revealAt = parseFloat(vid.dataset.reveal || '0.76');
       /* Her plate opens white and cuts to near-black at 1.708s. The caption
          is one colour, so it cannot be legible on both: it rides the cut.
          Light is the default because the poster, the reduced-motion frame
@@ -560,41 +547,32 @@ const railCells = (w: number) => {
       const ui = document.querySelector<HTMLElement>('.hero-ui');
       const plate = (t: number, d: number) =>
         ui?.classList.toggle('on-paper', d > 0 && t / d < cutAt);
-      let mx = 0, my = 0, cx = 0, cy = 0, a = 0, queued = false;
+      let mx = 0, my = 0, cx = 0, cy = 0, queued = false;
 
       const draw = () => {
         queued = false;
         cx += (mx - cx) * 0.085;
         cy += (my - cy) * 0.085;
-        // The two layers travel opposite ways. That difference is the
-        // whole parallax: one flat plate moving alone reads as a pan.
+        // One plate on its own is a drift, not a parallax: that needed a
+        // second layer travelling the other way, and there is none now.
         vid.style.setProperty('--vx', (cx * 26).toFixed(1) + 'px');
         vid.style.setProperty('--vy', (cy * 16).toFixed(1) + 'px');
-        cutout.style.setProperty('--o', a.toFixed(3));
-        cutout.style.setProperty('--ty', (46 * (1 - a)).toFixed(1) + 'px');
-        cutout.style.setProperty('--cx', (cx * -54).toFixed(1) + 'px');
-        cutout.style.setProperty('--cy', (cy * -30).toFixed(1) + 'px');
         if (Math.abs(mx - cx) > 0.0015 || Math.abs(my - cy) > 0.0015) schedule();
       };
       const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
 
-      if (reduce) {
-        a = 1; draw();                    // poster frame, cutout already in
-        return;
-      }
+      if (reduce) { draw(); return; }   // poster frame, never animated
 
       vid.addEventListener('timeupdate', () => {
         const d = vid.duration;
         if (!d || !isFinite(d)) return;
-        a = Math.min(1, Math.max(0, (vid.currentTime / d - revealAt) / 0.18));
         plate(vid.currentTime, d);
-        schedule();
       });
-      vid.addEventListener('ended', () => { a = 1; ui?.classList.remove('on-paper'); schedule(); });
+      vid.addEventListener('ended', () => ui?.classList.remove('on-paper'));
 
-      // If autoplay is refused we land on the poster with the cutout up,
-      // which is a finished-looking frame rather than a dead black box.
-      const go = () => { vid.play().catch(() => { a = 1; schedule(); }); };
+      // If autoplay is refused we land on the poster, which is her finished
+      // last frame rather than a dead black box.
+      const go = () => { vid.play().catch(() => {}); };
       if (vid.readyState >= 2) go();
       else vid.addEventListener('loadeddata', go, { once: true });
 
@@ -632,8 +610,7 @@ const railCells = (w: number) => {
       const heroEl = document.querySelector<HTMLElement>('.hero');
       const stick  = document.querySelector<HTMLElement>('.hero-stick');
       const room   = document.querySelector<HTMLElement>('.room');
-      const cutout = document.querySelector<HTMLElement>('.cutout');
-      if (!heroEl || !stick || !room || !cutout) return;
+      if (!heroEl || !stick || !room) return;
 
       // The back wall is a scaled copy of the viewport, so the room reads the
       // same at any aspect. Pinning it to 16:9 turned a tall phone screen
@@ -665,12 +642,6 @@ const railCells = (w: number) => {
         room.style.setProperty('--y0', (vy - bh / 2).toFixed(1) + 'px');
         room.style.setProperty('--y1', (vy + bh / 2).toFixed(1) + 'px');
         room.style.setProperty('--word', (bw * 0.118).toFixed(1) + 'px');
-
-        const a = clamp01((p - 0.30) / 0.24);
-        cutout.style.setProperty('--o', a.toFixed(3));
-        cutout.style.setProperty('--ty', (46 * (1 - a)).toFixed(1) + 'px');
-        cutout.style.setProperty('--cx', (cx * -54).toFixed(1) + 'px');
-        cutout.style.setProperty('--cy', (cy * -30).toFixed(1) + 'px');
 
         if (Math.abs(mx - cx) > 0.0015 || Math.abs(my - cy) > 0.0015) schedule();
       };

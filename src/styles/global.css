@@ -145,78 +145,6 @@ a { color: inherit; }
   user-select: none;
 }
 
-/* The cutout is a separate layer with its own, opposite shift. That
-   difference in travel is what reads as depth. */
-/* PORTFOLIO fills Tamara's last frame almost edge to edge, so there is
-   no clear space to stand her in. Dead centre puts her head in the middle
-   of the word, which reads as a mistake; off to one side she breaks it
-   asymmetrically, which reads as a choice. Same move as the reference. */
-.cutout {
-  position: absolute;
-  left: var(--x, 50%);
-  bottom: 0;
-  width: var(--w, clamp(190px, 30vw, 430px));
-  opacity: var(--o, 0);
-  transform:
-    translateX(-50%)
-    translate(var(--cx, 0px), calc(var(--ty, 0px) + var(--cy, 0px)));
-  will-change: transform, opacity;
-}
-.cut-img { display: block; width: 100%; height: auto; }
-
-/* A mask takes only the cutout's alpha, so these two layers are solid
-   colour silhouettes of it: the red/cyan split of a broken signal.
-   drop-shadow cannot do this, the source is already near-black. */
-.cut-g {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  -webkit-mask: var(--src) center / contain no-repeat;
-          mask: var(--src) center / contain no-repeat;
-}
-.cut-r { background: var(--red); }
-.cut-c { background: #00e9ff; }
-
-.cut-note {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
-}
-
-/* Fires for about half a second in every seven. An effect that never
-   stops is texture; one that interrupts a steady state is an event. */
-@keyframes glitch-r {
-  0%, 85%, 100% { opacity: 0; transform: translateX(0);    clip-path: inset(0 0 100% 0); }
-  86%  { opacity: .92; transform: translateX(-8px); clip-path: inset(10% 0 62% 0); }
-  88%  { opacity: .92; transform: translateX(6px);  clip-path: inset(43% 0 34% 0); }
-  90%  { opacity: .85; transform: translateX(-5px); clip-path: inset(69% 0 13% 0); }
-  92%  { opacity: 0;   transform: translateX(0);    clip-path: inset(0 0 100% 0); }
-}
-@keyframes glitch-c {
-  0%, 85%, 100% { opacity: 0; transform: translateX(0);   clip-path: inset(0 0 100% 0); }
-  86.5% { opacity: .8; transform: translateX(7px);  clip-path: inset(18% 0 54% 0); }
-  88.5% { opacity: .8; transform: translateX(-6px); clip-path: inset(52% 0 26% 0); }
-  90.5% { opacity: .7; transform: translateX(4px);  clip-path: inset(4% 0 80% 0); }
-  92.5% { opacity: 0;  transform: translateX(0);    clip-path: inset(0 0 100% 0); }
-}
-@keyframes glitch-img {
-  0%, 85%, 100% { transform: translateX(0); }
-  86.5% { transform: translateX(4px); }
-  88.5% { transform: translateX(-3px); }
-  90.5% { transform: translateX(2px); }
-  92%   { transform: translateX(0); }
-}
-.cut-r   { animation: glitch-r 7s infinite steps(1, end); }
-.cut-c   { animation: glitch-c 7s infinite steps(1, end); }
-.cut-img { animation: glitch-img 7s infinite steps(1, end); }
-
 .hero-ui {
   position: absolute;
   inset: 0;
@@ -264,7 +192,7 @@ a { color: inherit; }
 @keyframes hint { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(5px); opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .cut-r, .cut-c, .cut-img, .hero-hint span { animation: none; }
+  .hero-hint span { animation: none; }
   .hero { height: 100vh; }
 }
 
@@ -690,7 +618,7 @@ figcaption b.is-ph { color: var(--fg-faint); border-bottom: 1px dashed var(--fg-
 /* ===================================================================
    HERO, VIDEO MODE
    Tamara renders the room herself; the page plays it and keeps the
-   cutout as its own layer so the parallax survives.
+   page plays it.
    =================================================================== */
 .hero.is-video { height: 100vh; }
 .hero.is-video .hero-ui { --ui: var(--fg); }
