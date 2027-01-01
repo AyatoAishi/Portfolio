@@ -83,11 +83,10 @@ a { color: inherit; }
 .hero {
   position: relative;
   height: 280vh;
-  /* The CSS room resolved white; Tamara's render resolves near-black. A
-     paper surround would read as a letterbox around her last frame. */
-  background: var(--ink);
+  /* Her banner is paper-white at both loop ends, so the surround is too:
+     ink here would frame every loop point in a black border. */
+  background: var(--paper);
 }
-.hero.is-css { background: var(--paper); }
 .hero-stick {
   position: sticky;
   top: 0;
@@ -621,8 +620,19 @@ figcaption b.is-ph { color: var(--fg-faint); border-bottom: 1px dashed var(--fg-
    page plays it.
    =================================================================== */
 .hero.is-video { height: 100vh; }
-.hero.is-video .hero-ui { --ui: var(--fg); }
-.hero.is-video .hero-ui.on-paper { --ui: var(--ink); }
+/* Measured across the loop, the corners the captions sit in stay light
+   (top-left 171-243, top-right 132-252) while the strip under the hint
+   stays dark (46-150). So it is not one colour riding time, it is two
+   colours fixed by position, and the hint gets a scrim because the one
+   frame it is light on is the all-white loop point. */
+.hero.is-video .hero-ui { --ui: var(--ink); }
+.hero.is-video .hero-hint {
+  color: var(--fg);
+  opacity: 1;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(10, 10, 11, 0.55);
+}
 .hero.is-video .hero-stick { height: 100vh; }
 
 .vstage { position: absolute; inset: 0; overflow: hidden; }
@@ -636,7 +646,7 @@ figcaption b.is-ph { color: var(--fg-faint); border-bottom: 1px dashed var(--fg-
      plate's own edge walks into frame at the extremes of the move. */
   transform: scale(1.06) translate(var(--vx, 0px), var(--vy, 0px));
   will-change: transform;
-  background: var(--ink);
+  background: var(--paper);
 }
 
 /* The headline is baked into her render, so it still has to exist as

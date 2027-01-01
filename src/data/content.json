@@ -1,21 +1,20 @@
 {
   "name": "Tamara",
   "role": "Video Editor",
-  "year": "2026",
+  "year": "2027",
   "hero": {
     "word": "PORTFOLIO",
     "name": "TAMARA",
     "role": "VIDEO EDITOR & MOTION GRAPHICS",
     "hint": "SCROLL",
     "video": {
-      "_note": "Tamara's own render (portfolio_banner.mp4), re-encoded for web: audio stripped, grain added so the red-on-black falloff cannot band. The tall cut is fit to width over a blurred copy of itself, because a 9:16 crop would leave PORTFOLIO reading RTFOLI.",
+      "_note": "Tamara's banner edit (1 1 2027, export1.mp4), re-encoded for web. It loops: first and last frames are pixel-identical white, verified 0.00/255 on both cuts after encoding. CRF 30 with no added grain; a slow zoom over fine linework is the worst case for inter-frame prediction and grain only made it heavier. The tall cut is fit to width over its own stretched edge rows, since a 9:16 crop would cut the composition apart.",
       "ready": true,
       "wide": "/hero-wide.mp4",
       "tall": "/hero-tall.mp4",
       "poster": "/hero-frame.webp",
-      "placeholder": false,
       "posterTall": "/hero-frame-tall.webp",
-      "cutAt": 0.577
+      "loop": true
     }
   },
   "about": {

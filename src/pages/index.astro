@@ -93,8 +93,8 @@ const railCells = (w: number) => {
             data-poster-tall={hero.video.posterTall}
             data-wide={hero.video.wide}
             data-tall={hero.video.tall}
-            data-cut={hero.video.cutAt}
             muted
+            loop={hero.video.loop}
             playsinline
             preload="auto"
             aria-hidden="true"
@@ -539,14 +539,6 @@ const railCells = (w: number) => {
       vid.poster = (portrait.matches ? vid.dataset.posterTall : vid.dataset.poster) || '';
       vid.src = (portrait.matches ? vid.dataset.tall : vid.dataset.wide) || '';
 
-      /* Her plate opens white and cuts to near-black at 1.708s. The caption
-         is one colour, so it cannot be legible on both: it rides the cut.
-         Light is the default because the poster, the reduced-motion frame
-         and the resting state are all the dark end. */
-      const cutAt = parseFloat(vid.dataset.cut || '0.577');
-      const ui = document.querySelector<HTMLElement>('.hero-ui');
-      const plate = (t: number, d: number) =>
-        ui?.classList.toggle('on-paper', d > 0 && t / d < cutAt);
       let mx = 0, my = 0, cx = 0, cy = 0, queued = false;
 
       const draw = () => {
@@ -563,18 +555,21 @@ const railCells = (w: number) => {
 
       if (reduce) { draw(); return; }   // poster frame, never animated
 
-      vid.addEventListener('timeupdate', () => {
-        const d = vid.duration;
-        if (!d || !isFinite(d)) return;
-        plate(vid.currentTime, d);
-      });
-      vid.addEventListener('ended', () => ui?.classList.remove('on-paper'));
-
-      // If autoplay is refused we land on the poster, which is her finished
-      // last frame rather than a dead black box.
+      // If autoplay is refused we land on the poster, which is a frame of
+      // the real composition rather than the pure white it opens on.
       const go = () => { vid.play().catch(() => {}); };
       if (vid.readyState >= 2) go();
       else vid.addEventListener('loadeddata', go, { once: true });
+
+      /* It loops forever, so left alone it keeps decoding 30fps of 1080p
+         behind the whole page. Nothing below the hero is worth that on a
+         phone battery. */
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(
+          ([e]) => { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); },
+          { threshold: 0.01 },
+        ).observe(vid);
+      }
 
       if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
         addEventListener('pointermove', (e) => {
